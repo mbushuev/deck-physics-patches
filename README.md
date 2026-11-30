@@ -4,7 +4,7 @@ Optional per-game performance patches for the [Deck Physics installer](https://g
 
 | Game | Patch set and test results |
 | --- | --- |
-| Batman: Arkham Asylum GOTY | [Collision patches and battery measurements](docs/batman-benchmarks.md) |
+| Batman: Arkham Asylum GOTY | [Performance, patch tests, and battery measurements](docs/batman-benchmarks.md) |
 | Mafia II Classic | [GPU clothing and benchmark results](docs/mafia-ii-benchmarks.md) |
 
 ## Install
@@ -15,9 +15,13 @@ selected game's patch set.
 
 ### Install from an archive
 
-1. Download `DeckPhysics-Patches-0.2.0.zip` from the latest successful **Package game patches** run in Actions.
-2. Extract it into the folder containing `Install.sh`. Merge the `patches/` folder when prompted.
-3. Run `Install.sh` on the Steam Deck in Desktop Mode and select the patches you want. Keep the individual `.deckphysx.zip` files zipped.
+For the full patch bundle, download `DeckPhysics-Patches-*.zip` from the
+**Package game patches** workflow in Actions. Extract the bundle next to
+`Install.sh` and merge the `patches/` directory.
+
+For a single patch from [Releases](https://github.com/mbushuev/deck-physics-`patches/`releases),
+copy the archive into its game's directory under `patches/`. Keep each
+`.deckphysx.zip` zipped. Open `Install.sh` and select the game and patches.
 
 ```text
 Install.sh
@@ -27,11 +31,28 @@ patches/
     cloth-triangle-groups.deckphysx.zip
     cloth-triangle-reads.deckphysx.zip
     cloth-shape-reads.deckphysx.zip
+    apex-profiling-guard.deckphysx.zip
 ```
 
 Each patch archive declares its Steam App ID, title, description and dependencies. The installer shows the patches for the selected game's profile.
 
-The archive version comes from `VERSION`. To create the 0.2.0 archive locally, run `python3 -m zipfile -c DeckPhysics-Patches-0.2.0.zip patches` from the repository root. You can also run **Package game patches** manually in Actions to refresh an expired download.
+The bundle version comes from `VERSION`. Run **Package game patches** in
+Actions to refresh an expired bundle. Put a separately downloaded
+Batman patch archive in the Batman folder shown above.
+
+## Batman: Arkham Asylum GOTY
+
+**APEX Profiling Guard** is an optional patch for the tested Steam build.
+It skips preparing performance events when their profiling sink is inactive.
+In the built-in benchmark on Steam Deck OLED, it raised the two-run mean from 88.05 to 89.23 FPS. See the [test conditions and results](docs/batman-benchmarks.md#optional-apex-profiling-guard).
+
+Build the package with Python 3.11 or later.
+
+    python3 sources/batman-arkham-asylum-goty/package.py
+
+Batman and Mafia II use the same profiling guard generator in
+[sources/shared](sources/shared). Each game provides the verified module
+versions and event handlers used for its build.
 
 ## Mafia II Classic
 

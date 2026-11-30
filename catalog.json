@@ -3,6 +3,11 @@
   "games": {
     "35140": [
       {
+        "path": "patches/batman-arkham-asylum-goty/apex-profiling-guard.deckphysx.zip",
+        "sha256": "7c12fb6f6340f750f5e94a022c24ef2213632e27d4fb86c6a61ecb195c203309",
+        "size": 2737
+      },
+      {
         "path": "patches/batman-arkham-asylum-goty/cloth-bounds.deckphysx.zip",
         "sha256": "d78450d3ae5af7debe1ac6ce868a7335869c3072e52683a59a9ce3d0bf94d31c",
         "size": 19447

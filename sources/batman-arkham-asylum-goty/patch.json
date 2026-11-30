@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "apex-profiling-guard",
+  "app_id": "35140",
+  "title": "APEX Profiling Guard",
+  "description": "Skips preparing unused APEX performance events.",
+  "details": "Uses the original event handlers whenever profiling is active. Requires the tested Steam release of Batman: Arkham Asylum GOTY. The built-in benchmark on Steam Deck OLED showed a small average FPS gain.",
+  "prepare": "prepare.py",
+  "replacements": [
+    {
+      "root": "game",
+      "target": "APEX_release.dll",
+      "source": "generated/APEX_release.dll",
+      "original_sha256": "9f38bf619ba23deb576339e4dbb1b985c937819772f48192c5b8c5b5a46f539c"
+    }
+  ]
+}

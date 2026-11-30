@@ -1,4 +1,4 @@
-# Batman collision patch benchmarks
+# Batman performance on Steam Deck OLED
 
 The tests used Batman: Arkham Asylum GOTY on Steam Deck OLED with Valve Proton 11.0-2e, PhysX 2.8.1.58, and PhysX High. They ran the game's built-in benchmark and scored 80 seconds per run.
 
@@ -12,6 +12,36 @@ Both configurations used the Six-CU graphics mask, the same bridge and game sett
 | Graphics mask, collision patches, and startup blocking waits | 87.56 | 71.8 FPS | 19.16 ms |
 
 Adding the collision patches and blocking waits raised the mean by about 4.9 FPS. The final five seconds improved by 0.4 FPS and the 99th-percentile frame time rose by 0.60 ms.
+
+## Optional APEX Profiling Guard
+
+Two control runs and two runs with the profiling guard used the same
+built-in flight in A–B–B–A order on Steam Deck OLED at 1280 × 787. All
+runs used Valve Proton 11.0-2e, PhysX High, the graphics mask, blocking
+waits and the four cloth collision patches. The Deck was connected to AC,
+GPU clocks were automatic, and VSync and frame limiters were off. Scores
+use seconds 15 through 90 of each frame log.
+
+| Order | APEX Profiling Guard | Average FPS | p99 frame time |
+| --- | --- | ---: | ---: |
+| A1 | Off | 87.478 | 19.663 ms |
+| B1 | On | 89.493 | 19.045 ms |
+| B2 | On | 88.974 | 19.245 ms |
+| A2 | Off | 88.626 | 17.955 ms |
+
+The guard raised the two-run mean from 88.05 to 89.23 FPS (+1.34%).
+Mean p99 rose from 18.81 to 19.15 ms. Both guarded runs returned to the
+title screen after the benchmark and verified that the profiling sink
+was inactive.
+
+Deck Physics prepares a matching APEX DLL locally. The original signed
+PhysXCore is used with this patch. The Batman loader rejected both a
+modified PhysXCore and a control copy whose certificate directory was
+cleared without changing its executable code.
+
+The download contains the patch generator and manifest. During setup,
+Deck Physics builds the guarded APEX module from the matching local game
+file and loads it for the game session.
 
 ## Battery draw at a 60 FPS cap
 
@@ -34,3 +64,43 @@ Separate comparisons kept the graphics mask and collision patches active in ever
 | Uncapped | 19.25 W at 87.56 FPS | 18.74 W at 87.91 FPS |
 
 The capped pairs went in opposite directions. Both uncapped pairs favored blocking waits, with a mean saving of 0.52 W before rounding.
+
+
+## Full-profile research
+
+The experimental Batman profile combines cloth collision changes,
+a phased GPU rigid-body solver, four PhysX workers, guarded CPU fast
+paths and an indexed texture view cache for debris. It also restores
+the shared debris budget through the GPU path and skips the inactive
+profiling handlers in both PhysXCore and APEX. The public APEX Profiling
+Guard above covers the APEX handlers. The research profile uses a
+separate bridge and 19 locally prepared legacy GPU modules.
+
+The following measurements used Steam Deck OLED on AC, Valve Proton
+11.0-2e, PhysX High, 1280 × 787, automatic GPU clocks and the Six-CU
+graphics mask. VSync, frame limits and profiling were off. Max_A1
+scores cover seconds 5–95, including the camera transitions.
+
+| Max_A1 run | Average FPS | p99 frame time |
+| --- | ---: | ---: |
+| Full research profile A | 100.402 | 19.821 ms |
+| Full research profile B | 100.337 | 18.643 ms |
+
+The two-run mean was **100.37 FPS**. In a separate control pair that
+kept blocking waits and the original force-field evaluator, the combined
+PhysXCore and APEX profiling guards raised the average from **82.07 to
+98.44 FPS**. The GPU remained in auto and averaged 1,000 and 1,102 MHz
+respectively. These are individual runs with the research stack.
+
+The debris test starts from the same checkpoint before the wall breaks
+and scores seconds 20–27 after load. With the old texture view cache,
+the heavy window averaged 38.48 FPS and p99 was 52.54 ms. With the
+indexed 3,840-slot cache, two runs averaged **58.47 and 58.11 FPS** with
+p99 of 32.12 and 28.52 ms. The clean installed research profile still
+had 164 of 407 frames over 16.67 ms in that window. This cache recorded
+zero hits in Max_A1.
+
+The full-profile visual checks showed moving flags, smoke, airborne
+paper and the debris vortex. The new profile needs release integration
+for the custom bridge and reproducible preparation of every legacy
+GPU module from the player's installation.
