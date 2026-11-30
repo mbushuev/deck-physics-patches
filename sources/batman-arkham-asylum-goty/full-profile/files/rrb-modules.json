@@ -1,0 +1,132 @@
+{
+  "image_sha256": "5d3c259d56dd57a7b8a41b8214db6328844dc823ec978d41471d7c3792aef631",
+  "module_count": 19,
+  "modules": {
+    "KernelBroadphase.cu": {
+      "rva": 5029888,
+      "gpu_info": 771798918,
+      "module_key": "3d20f297754e9f0b",
+      "ptx_sha256": "75f57a62bfa2076a841ba6103d2e272cfe2012771b7c2fb4ff759fd3d295e1ac"
+    },
+    "KernelRBcalculateConvexAABBs.cu": {
+      "rva": 5029968,
+      "gpu_info": 771798918,
+      "module_key": "96da9f313d6c0ea0",
+      "ptx_sha256": "c0a378db958d074c6ffd0b394ed785de4bc1dda27f0d305d3701e3c87106b5fe"
+    },
+    "KernelRBCountSphereMeshContacts.cu": {
+      "rva": 5030048,
+      "gpu_info": 771798918,
+      "module_key": "6fde9a08f24c5d1e",
+      "ptx_sha256": "33f177edad31f8f4b33b719fc14ba6502e5ea6ffb537b1aeab866c84cfb2b93a"
+    },
+    "KernelRBFindSphereConvexContacts.cu": {
+      "rva": 5030128,
+      "gpu_info": 771798918,
+      "module_key": "2f51abb48f2a72fa",
+      "ptx_sha256": "4d03a768f0698f80bacf6bb5c1c8f60a863e1eed979f4304b39cd831fe9f8fb5"
+    },
+    "KernelRBFindSphereHeightFieldContacts.cu": {
+      "rva": 5030208,
+      "gpu_info": 771798918,
+      "module_key": "3a030c22d5b574c5",
+      "ptx_sha256": "888d2157626f7e2601d0601d151ee9479937905b2bfcbd6c8ce9fc06e3e4e5fb"
+    },
+    "KernelRBFindSpherePlaneContacts.cu": {
+      "rva": 5030288,
+      "gpu_info": 771798918,
+      "module_key": "5a5a6b814f59fbed",
+      "ptx_sha256": "475d23227d927e169c6c234662de7fb2a55be6cb44422b74d1472a4f3ee59a90"
+    },
+    "KernelRBFindSphereSphereContacts.cu": {
+      "rva": 5030368,
+      "gpu_info": 771798918,
+      "module_key": "9cdc542e4d9f7e23",
+      "ptx_sha256": "95391ff9fc11a84dfafafce055e1039ed9a5400ec27e04a80fd2b09b32c6862f"
+    },
+    "KernelRBGenerateContraints.cu": {
+      "rva": 5030448,
+      "gpu_info": 771798918,
+      "module_key": "9ee4e66833d35656",
+      "ptx_sha256": "8f0b1637f1cf53f1da82d3f9a404c3e1c9e6bdcd74f2644ded070eb2c8f0c11e"
+    },
+    "KernelRBIntegrate.cu": {
+      "rva": 5030528,
+      "gpu_info": 771798918,
+      "module_key": "3fe4c258a424f1f9",
+      "ptx_sha256": "f79b2fc503c91e32e7e7441a0b6511de45c829eea5d80bbb553d5f1c3c937ec6"
+    },
+    "KernelRBSortParticles.cu": {
+      "rva": 5030608,
+      "gpu_info": 771798918,
+      "module_key": "44e49b431fe46f23",
+      "ptx_sha256": "fe5b0842ccef1239e4f39b53cb6b16638913f3f79d124d952e25bf687b8be603"
+    },
+    "KernelRBTransformParticles.cu": {
+      "rva": 5030688,
+      "gpu_info": 771798918,
+      "module_key": "ad945a2970ef1bc6",
+      "ptx_sha256": "e98247da2949deebc49b369dcc385e8abd9f40532e655ff305b26860504287fd"
+    },
+    "KernelRigidBodySolver_sm10.cu": {
+      "rva": 5030768,
+      "gpu_info": 771798918,
+      "module_key": "243da5e632f07b82",
+      "ptx_sha256": "2a183d83672c79e55945fe22b785506e5e6bcf59cf8015f6c271cfc5136ed7fb"
+    },
+    "KernelVoxelizeConvex.cu": {
+      "rva": 5030848,
+      "gpu_info": 771798918,
+      "module_key": "e0119c569a315454",
+      "ptx_sha256": "6d6545e619ff11ecd8e039335c9fb087b16e1015a7c01f15f92e6e9163acfb1b"
+    },
+    "KernelVoxelizeConvexBatched.cu": {
+      "rva": 5030928,
+      "gpu_info": 771798918,
+      "module_key": "38ceaff5e86e1fda",
+      "ptx_sha256": "60e6a434918f3d51f3d956bcd12c3742958bd5ae39331838be6e7ab9596b217a"
+    },
+    "RrbRadixSort.cu": {
+      "rva": 5031008,
+      "gpu_info": 771798918,
+      "module_key": "cfab404913fb127c",
+      "ptx_sha256": "364c4ba6d701e3dfc5e3febcf48c300b2f0077c8da13517b09c2771e62ad2caa"
+    },
+    "PxgScan.cu": {
+      "rva": 5031088,
+      "gpu_info": 771798918,
+      "module_key": "29ddbc5a7988e65b",
+      "ptx_sha256": "1cf0a19c5060009730aadf0924174ed4f05c3f17ca10a437dcd8cfc4b135df62"
+    },
+    "KernelDecideConstraintOrder.cu": {
+      "rva": 5031168,
+      "gpu_info": 771798918,
+      "module_key": "1241dd5952a57650",
+      "ptx_sha256": "30525f3279e83800ba07f7eada9f4ec0c46a68e756f01125b7740fbd4eb3935d"
+    },
+    "KernelMakeTriangleGrid.cu": {
+      "rva": 5031248,
+      "gpu_info": 771798918,
+      "module_key": "af1eb97b217701b6",
+      "ptx_sha256": "a3151b4db0cdd0819d4a4c8cee65517c59ac98716d14bc0518439b02f7046d45"
+    },
+    "KernelRigidBodySolver_sm11.cu": {
+      "rva": 5031328,
+      "gpu_info": 771798918,
+      "module_key": "7dc14baa307173dc",
+      "ptx_sha256": "21e25bf41fabe9636623bfc52dfbf59c7165b1f8a74d97c278b6f315683114dd"
+    }
+  },
+  "solvers": {
+    "KernelRigidBodySolver_sm10.cu": {
+      "rva": 5030768,
+      "gpu_info": 771798918,
+      "module_key": "243da5e632f07b82"
+    },
+    "KernelRigidBodySolver_sm11.cu": {
+      "rva": 5031328,
+      "gpu_info": 771798918,
+      "module_key": "7dc14baa307173dc"
+    }
+  }
+}

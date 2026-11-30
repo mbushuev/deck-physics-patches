@@ -10,7 +10,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def catalog():
+def catalog(*, full_profile=False):
     games = {}
     identifiers = set()
     for path in sorted((ROOT / 'patches').glob('*/*.deckphysx.zip')):
@@ -18,6 +18,8 @@ def catalog():
             if zip_file.testzip() is not None:
                 raise ValueError(f'Damaged patch archive: {path.name}')
             patch = json.loads(zip_file.read('patch.json'))
+        if patch['id'] == 'batman-physics-performance' and not full_profile:
+            continue
         key = patch['app_id'], patch['id']
         if key in identifiers:
             raise ValueError(f'Duplicate patch: {key}')
@@ -35,10 +37,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify the committed catalog')
     options = parser.parse_args()
-    output = ROOT / 'catalog.json'
-    expected = catalog()
-    if options.check:
-        if output.read_text(encoding='utf-8') != expected:
-            parser.exit(1, 'Patch catalog is stale. Rebuild it with tools/Build-PatchCatalog.py.\n')
-    else:
-        output.write_text(expected, encoding='utf-8', newline='\n')
+    for filename, full_profile in (('catalog.json', False), ('catalog-v2.json', True)):
+        output = ROOT / filename
+        expected = catalog(full_profile=full_profile)
+        if options.check:
+            if output.read_text(encoding='utf-8') != expected:
+                parser.exit(1, f'{filename} is stale. Rebuild it with tools/Build-PatchCatalog.py.\n')
+        else:
+            output.write_text(expected, encoding='utf-8', newline='\n')

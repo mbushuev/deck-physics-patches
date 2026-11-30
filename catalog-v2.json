@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "games": {
+    "35140": [
+      {
+        "path": "patches/batman-arkham-asylum-goty/apex-profiling-guard.deckphysx.zip",
+        "sha256": "7c12fb6f6340f750f5e94a022c24ef2213632e27d4fb86c6a61ecb195c203309",
+        "size": 2737
+      },
+      {
+        "path": "patches/batman-arkham-asylum-goty/batman-physics-performance.deckphysx.zip",
+        "sha256": "60684ce60f7aedbc5064b2a4f03dc0f45b23d13b7f6f59d4e75f9d8f5fec72fa",
+        "size": 442428
+      },
+      {
+        "path": "patches/batman-arkham-asylum-goty/cloth-bounds.deckphysx.zip",
+        "sha256": "d78450d3ae5af7debe1ac6ce868a7335869c3072e52683a59a9ce3d0bf94d31c",
+        "size": 19447
+      },
+      {
+        "path": "patches/batman-arkham-asylum-goty/cloth-shape-reads.deckphysx.zip",
+        "sha256": "a2e605c144f0f3164a097eaf94e41bb9cd0ca103333ad541f9fb564a5e9e8a86",
+        "size": 436
+      },
+      {
+        "path": "patches/batman-arkham-asylum-goty/cloth-triangle-groups.deckphysx.zip",
+        "sha256": "90898e3c91186500960fcf27d1f3c59d537ec6b24672a6e347eaca9249769fc2",
+        "size": 424
+      },
+      {
+        "path": "patches/batman-arkham-asylum-goty/cloth-triangle-reads.deckphysx.zip",
+        "sha256": "c821d58de6993f10bc5cfd724295bb0c221747dcd408c5a35b11e5f0a1a97f86",
+        "size": 429
+      }
+    ],
+    "50130": [
+      {
+        "path": "patches/mafia-ii-classic/gpu-clothing.deckphysx.zip",
+        "sha256": "7d857f40eae805b65559cb3de2cc5dff3673b12f559ba706453c303affc4ead4",
+        "size": 9644
+      }
+    ]
+  }
+}

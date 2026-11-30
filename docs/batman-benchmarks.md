@@ -101,6 +101,30 @@ had 164 of 407 frames over 16.67 ms in that window. This cache recorded
 zero hits in Max_A1.
 
 The full-profile visual checks showed moving flags, smoke, airborne
-paper and the debris vortex. The new profile needs release integration
-for the custom bridge and reproducible preparation of every legacy
-GPU module from the player's installation.
+paper and the debris vortex.
+
+## Batman Physics Performance
+
+Deck Physics 0.3.1 installs the full profile using the
+[bridge built by GitHub Actions](https://github.com/mbushuev/zluda-wine/actions/runs/46518167063).
+On Steam Deck OLED, setup fetched the pinned bridge into an empty bridge cache
+and generated all 19 GPU modules and their index. All generated files matched
+the working installation byte for byte. The Unix bridge and two native helpers
+also matched. The two Windows bridge modules were rebuilt and checked in-game.
+
+Both bridges ran Max_A1 on AC at 1280 × 787 with Valve Proton 11, PhysX High,
+the Six-CU graphics mask, four PhysX workers and automatic GPU clocks. The
+scores cover seconds 5–95 with VSync, frame caps and profilers off.
+
+| Bridge | Average FPS | p99 frame time | Average GPU clock |
+| --- | ---: | ---: | ---: |
+| Working local bridge | 99.13 | 19.18 ms | 1,100 MHz |
+| Actions bridge | 95.98 | 21.01 ms | 1,037 MHz |
+| Actions bridge, repeat | 100.37 | 20.76 ms | 1,102 MHz |
+
+The GPU clocks varied across runs. The benchmark compares the complete game
+launches at their measured clocks.
+
+The separate wall-break checkpoint averaged **58.62 FPS** with a
+**34.20 ms** p99 over seconds 20–27. The wall debris and the
+vortex were visible in the captured run.

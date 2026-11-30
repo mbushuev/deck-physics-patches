@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "app_id": "35140",
+  "id": "batman-physics-performance",
+  "title": "Batman Physics Performance",
+  "description": "Enables GPU rigid bodies and optimizes cloth, paper, debris, and profiling overhead.",
+  "details": "Deck Physics 0.3.1 or later, Steam GOTY build and PhysX High. Setup downloads a verified bridge from GitHub and uses the included open-source decoder to generate the GPU modules from the installed game. If the matching legacy CUDA runtime is missing, setup extracts it from the official NVIDIA PhysX 9.10.0513 package (32.4 MiB).",
+  "prepare": "prepare_rrb.py",
+  "requires_nvidia_physx": true,
+  "requires": [
+    "cloth-bounds",
+    "cloth-shape-reads",
+    "cloth-triangle-groups",
+    "cloth-triangle-reads",
+    "gpu-mask"
+  ],
+  "file_environment": {
+    "ZLUDA_WINE_LEGACY_PTX_INDEX": "generated/rrb/index.txt"
+  },
+  "environment": {
+    "ZLUDA_WINE_RRB_PHASES": "1",
+    "DECK_PHYSICS_BATMAN_WORKERS": "4",
+    "DECK_PHYSICS_RRB_NATIVE": "1",
+    "DECK_PHYSICS_RRB_CPU": "1",
+    "DECK_PHYSICS_RRB_FAST_ERROR": "1",
+    "HSA_ENABLE_SDMA": "0",
+    "DECK_PHYSICS_BATMAN_SHARED_RUBBLE": "1"
+  },
+  "conflicts": [
+    "apex-profiling-guard",
+    "blocking-wait"
+  ]
+}

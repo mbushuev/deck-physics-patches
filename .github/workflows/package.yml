@@ -21,11 +21,12 @@ jobs:
             echo '::error::VERSION must contain a version in MAJOR.MINOR.PATCH format.'
             exit 1
           fi
+          python3 tools/Build-PatchCatalog.py --check
           archive="DeckPhysics-Patches-$version.zip"
           python3 -m zipfile -c "$archive" patches
           unzip -tq "$archive"
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
-      - name: Upload the private patch archive
+      - name: Upload the patch archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: ${{ steps.package.outputs.archive }}

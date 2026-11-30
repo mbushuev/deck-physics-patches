@@ -19,7 +19,7 @@ For the full patch bundle, download `DeckPhysics-Patches-*.zip` from the
 **Package game patches** workflow in Actions. Extract the bundle next to
 `Install.sh` and merge the `patches/` directory.
 
-For a single patch from [Releases](https://github.com/mbushuev/deck-physics-`patches/`releases),
+For a single patch from [Releases](https://github.com/mbushuev/deck-physics-patches/releases),
 copy the archive into its game's directory under `patches/`. Keep each
 `.deckphysx.zip` zipped. Open `Install.sh` and select the game and patches.
 
@@ -41,6 +41,12 @@ Actions to refresh an expired bundle. Put a separately downloaded
 Batman patch archive in the Batman folder shown above.
 
 ## Batman: Arkham Asylum GOTY
+
+**Batman Physics Performance** requires Deck Physics 0.3.1 or later.
+Download it through the patch browser and enable the required cloth patches
+and graphics mask. Setup downloads the matching ZLUDA Wine bridge and builds
+19 GPU modules from the installed game. See the [full profile source](sources/batman-arkham-asylum-goty/full-profile/)
+and [test results](docs/batman-benchmarks.md#batman-physics-performance).
 
 **APEX Profiling Guard** is an optional patch for the tested Steam build.
 It skips preparing performance events when their profiling sink is inactive.
