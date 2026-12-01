@@ -5,6 +5,7 @@ Optional per-game performance patches for the [Deck Physics installer](https://g
 | Game | Patch set and test results |
 | --- | --- |
 | Batman: Arkham Asylum GOTY | [Performance, patch tests, and battery measurements](docs/batman-benchmarks.md) |
+| Alice: Madness Returns | [Pepper Grinder smoke and lava checkpoint measurements](docs/alice-pepper-smoke.md) |
 | Mafia II Classic | [GPU clothing and benchmark results](docs/mafia-ii-benchmarks.md) |
 
 ## Install
