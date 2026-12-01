@@ -18,7 +18,7 @@ def catalog(*, full_profile=False):
             if zip_file.testzip() is not None:
                 raise ValueError(f'Damaged patch archive: {path.name}')
             patch = json.loads(zip_file.read('patch.json'))
-        if patch['id'] == 'batman-physics-performance' and not full_profile:
+        if patch['id'] in ('batman-physics-performance', 'pepper-grinder-smoke') and not full_profile:
             continue
         key = patch['app_id'], patch['id']
         if key in identifiers:

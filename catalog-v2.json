@@ -1,6 +1,13 @@
 {
   "format": 1,
   "games": {
+    "19680": [
+      {
+        "path": "patches/alice-madness-returns/pepper-grinder-smoke.deckphysx.zip",
+        "sha256": "7d3fa5268b82c200e97b73ea85770c2ff0f4ed904829570d1112cc7eda201f56",
+        "size": 82086
+      }
+    ],
     "35140": [
       {
         "path": "patches/batman-arkham-asylum-goty/apex-profiling-guard.deckphysx.zip",
