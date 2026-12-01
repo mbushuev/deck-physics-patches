@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "pepper-grinder-smoke",
+  "app_id": "19680",
+  "title": "Pepper Grinder Smoke",
+  "description": "Reduces the cost of drawing dense Pepper Grinder smoke.",
+  "details": "Builds the opacity texture from this installation of Alice. Specializes matching smoke draws at 1280 × 800 and uses the 32-bit DXVK renderer supplied with Proton. Requires a Deck Physics installer with Pepper Grinder Smoke support.",
+  "prepare": "prepare.py",
+  "file_environment": {
+    "DECK_PHYSICS_SMOKE_MASK": "mask-bc4.bin",
+    "DECK_PHYSICS_SMOKE_PROXY": "d3d9.dll"
+  }
+}

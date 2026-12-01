@@ -1,0 +1,26 @@
+name: Build Alice smoke patch
+on:
+  push:
+    paths:
+      - sources/alice-madness-returns/pepper-grinder-smoke/**
+      - .github/workflows/build-alice-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Compile the 32-bit D3D9 proxy
+        shell: cmd
+        run: |
+          mkdir output
+          call sources\alice-madness-returns\pepper-grinder-smoke\build.cmd output
+      - name: Package the DLL and local texture recipe
+        run: python sources/alice-madness-returns/pepper-grinder-smoke/package.py output/d3d9.dll output/pepper-grinder-smoke.deckphysx.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: alice-pepper-smoke
+          path: output/pepper-grinder-smoke.deckphysx.zip
+          if-no-files-found: error
