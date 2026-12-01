@@ -19,7 +19,23 @@ static const IDirect3DDevice9Vtbl *installed_device_table;
 static IDirect3DTexture9 *opacity;
 static IDirect3DPixelShader9 *matched_ps, *compact_ps, *early_ps;
 static IDirect3DVertexShader9 *matched_vs, *billboard_vs;
-static BOOL reported, clearing;
+static BOOL clearing;
+
+/* Optional one-line milestones for validating a packaged renderer on the Deck. */
+static void milestone(unsigned flag, const char *name)
+{
+    static unsigned seen;
+    if (seen & flag) return;
+    seen |= flag;
+    wchar_t file[2048];
+    DWORD length=GetEnvironmentVariableW(L"DECK_PHYSICS_SMOKE_LOG",file,_countof(file));
+    if (!length || length>=_countof(file)) return;
+    HANDLE log=CreateFileW(file,FILE_APPEND_DATA,FILE_SHARE_READ|FILE_SHARE_WRITE,NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+    if (log==INVALID_HANDLE_VALUE) return;
+    DWORD written;
+    WriteFile(log,name,(DWORD)strlen(name),&written,NULL);
+    CloseHandle(log);
+}
 
 #include "material.inc"
 #include "match.inc"
@@ -70,6 +86,7 @@ static BOOL upload_mask(IDirect3DDevice9 *d)
     ok=ok && fgetc(stream)==EOF;
     fclose(stream);
     if (!ok) { DROP(IDirect3DTexture9,texture); return FALSE; }
+    milestone(32,"opacity loaded\n");
     opacity=texture;
     return TRUE;
 }
@@ -93,6 +110,7 @@ static BOOL shaders_match(IDirect3DDevice9 *d, IDirect3DPixelShader9 *ps, IDirec
         UINT size=sizeof(code);
         if (FAILED(IDirect3DPixelShader9_GetFunction(ps,code,&size)) || size!=sizeof(code) ||
             !digest_matches(code,size,pixel_id)) return FALSE;
+        milestone(4,"pixel shader matched\n");
         make_compact(code,program);
         if (FAILED(device_original->CreatePixelShader(d,program,&compact_ps))) return FALSE;
         make_early(code,program);
@@ -107,6 +125,7 @@ static BOOL shaders_match(IDirect3DDevice9 *d, IDirect3DPixelShader9 *ps, IDirec
         UINT size=sizeof(code);
         if (FAILED(IDirect3DVertexShader9_GetFunction(vs,code,&size)) || size!=sizeof(code) ||
             !digest_matches(code,size,vertex_id)) return FALSE;
+        milestone(8,"vertex shader matched\n");
         make_billboard(code,program);
         if (FAILED(device_original->CreateVertexShader(d,program,&billboard_vs))) return FALSE;
         IDirect3DVertexShader9_AddRef(vs);
@@ -122,6 +141,7 @@ static HRESULT WINAPI draw_up(IDirect3DDevice9 *d,D3DPRIMITIVETYPE kind,UINT fir
     BOOL handled=FALSE;
     if (d==active_device && kind==D3DPT_TRIANGLELIST && !first && stride==sizeof(struct puff_vertex) &&
         format==D3DFMT_INDEX16 && indices && data && triangles && triangles<=8192) {
+        milestone(2,"particle draw observed\n");
         IDirect3DPixelShader9 *ps=NULL;
         IDirect3DVertexShader9 *vs=NULL;
         if (SUCCEEDED(device_original->GetPixelShader(d,&ps)) && SUCCEEDED(device_original->GetVertexShader(d,&vs)) &&
@@ -135,14 +155,11 @@ static HRESULT WINAPI draw_up(IDirect3DDevice9 *d,D3DPRIMITIVETYPE kind,UINT fir
                     SUCCEEDED(device_original->SetVertexShader(d,billboard_vs)))
                     handled=draw_binned(d,vertices,triangles,indices,data,&result);
                 device_original->SetVertexShader(d,vs);
-                if (handled && !reported && SUCCEEDED(result)) {
-                    reported=TRUE;
-                    fputs("Deck Physics: Pepper Grinder tiled smoke active\n",stderr);
-                    fflush(stderr);
-                }
+                if (handled && SUCCEEDED(result)) milestone(64,"tiled smoke drawn\n");
                 if (!handled && SUCCEEDED(device_original->SetPixelShader(d,compact_ps))) {
                     result=device_original->DrawIndexedPrimitiveUP(d,kind,first,vertices,triangles,indices,format,data,stride);
                     handled=TRUE;
+                    if (SUCCEEDED(result)) milestone(128,"compact smoke drawn\n");
                 }
             }
             device_original->SetTexture(d,2,verified_mask[0]);
@@ -188,7 +205,10 @@ static HRESULT WINAPI create_device(IDirect3D9 *api,UINT adapter,D3DDEVTYPE type
         methods->Release=release_device;
         VirtualProtect(methods,sizeof(*methods),old,&ignored);
     }
-    if (d->lpVtbl==installed_device_table) active_device=d;
+    if (d->lpVtbl==installed_device_table) {
+        active_device=d;
+        milestone(1,"device ready\n");
+    }
     return hr;
 }
 
