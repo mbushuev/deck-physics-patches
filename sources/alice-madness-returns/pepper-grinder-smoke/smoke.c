@@ -12,10 +12,10 @@
 static BCRYPT_ALG_HANDLE hash_algorithm;
 static const IDirect3DDevice9Vtbl *device_original;
 static IDirect3DDevice9 *active_device;
-static IDirect3DDevice9ExVtbl device_table;
-static IDirect3D9ExVtbl api_table;
+static IDirect3DDevice9Vtbl saved_device;
+static IDirect3D9Vtbl saved_api;
 static const IDirect3D9Vtbl *api_original;
-static IDirect3D9 *active_api;
+static const IDirect3DDevice9Vtbl *installed_device_table;
 static IDirect3DTexture9 *opacity;
 static IDirect3DPixelShader9 *matched_ps, *compact_ps, *early_ps;
 static IDirect3DVertexShader9 *matched_vs, *billboard_vs;
@@ -120,7 +120,7 @@ static HRESULT WINAPI draw_up(IDirect3DDevice9 *d,D3DPRIMITIVETYPE kind,UINT fir
 {
     HRESULT result=D3D_OK;
     BOOL handled=FALSE;
-    if (kind==D3DPT_TRIANGLELIST && !first && stride==sizeof(struct puff_vertex) &&
+    if (d==active_device && kind==D3DPT_TRIANGLELIST && !first && stride==sizeof(struct puff_vertex) &&
         format==D3DFMT_INDEX16 && indices && data && triangles && triangles<=8192) {
         IDirect3DPixelShader9 *ps=NULL;
         IDirect3DVertexShader9 *vs=NULL;
@@ -157,16 +157,16 @@ static HRESULT WINAPI draw_up(IDirect3DDevice9 *d,D3DPRIMITIVETYPE kind,UINT fir
 
 static HRESULT WINAPI reset(IDirect3DDevice9 *d,D3DPRESENT_PARAMETERS *params)
 {
-    clear_resources();
+    if (d==active_device) clear_resources();
     return device_original->Reset(d,params);
 }
 
 static ULONG WINAPI release_device(IDirect3DDevice9 *d)
 {
     /* Drop resource references before releasing the owning device. */
-    clear_resources();
+    if (d==active_device) clear_resources();
     ULONG count=device_original->Release(d);
-    if (!count) active_device=NULL;
+    if (!count && d==active_device) active_device=NULL;
     return count;
 }
 
@@ -176,28 +176,20 @@ static HRESULT WINAPI create_device(IDirect3D9 *api,UINT adapter,D3DDEVTYPE type
     HRESULT hr=api_original->CreateDevice(api,adapter,type,win,behavior,params,out);
     if (FAILED(hr) || !out || !*out || active_device) return hr;
     IDirect3DDevice9 *d=*out;
-    IDirect3DDevice9Ex *ex=NULL;
-    size_t bytes=sizeof(IDirect3DDevice9Vtbl);
-    if (SUCCEEDED(IDirect3DDevice9_QueryInterface(d,&IID_IDirect3DDevice9Ex,(void **)&ex))) {
-        if ((void *)ex==(void *)d) bytes=sizeof(device_table);
-        IDirect3DDevice9Ex_Release(ex);
+    if (!installed_device_table) {
+        IDirect3DDevice9Vtbl *methods=(IDirect3DDevice9Vtbl *)d->lpVtbl;
+        DWORD old, ignored;
+        if (!VirtualProtect(methods,sizeof(*methods),PAGE_READWRITE,&old)) return hr;
+        saved_device=*methods;
+        device_original=&saved_device;
+        installed_device_table=methods;
+        methods->DrawIndexedPrimitiveUP=draw_up;
+        methods->Reset=reset;
+        methods->Release=release_device;
+        VirtualProtect(methods,sizeof(*methods),old,&ignored);
     }
-    device_original=d->lpVtbl;
-    memcpy(&device_table,d->lpVtbl,bytes);
-    IDirect3DDevice9Vtbl *methods=(void *)&device_table;
-    methods->DrawIndexedPrimitiveUP=draw_up;
-    methods->Reset=reset;
-    methods->Release=release_device;
-    active_device=d;
-    d->lpVtbl=methods;
+    if (d->lpVtbl==installed_device_table) active_device=d;
     return hr;
-}
-
-static ULONG WINAPI release_api(IDirect3D9 *api)
-{
-    ULONG count=api_original->Release(api);
-    if (!count) active_api=NULL;
-    return count;
 }
 
 IDirect3D9 *WINAPI pepper_create9(UINT version)
@@ -207,20 +199,17 @@ IDirect3D9 *WINAPI pepper_create9(UINT version)
     if (!dxvk) dxvk=LoadLibraryW(L"alice_dxvk_d3d9.dll");
     Create9 create=dxvk?(Create9)(void *)GetProcAddress(dxvk,"Direct3DCreate9"):NULL;
     IDirect3D9 *api=create?create(version):NULL;
-    if (!api || active_api) return api;
+    if (!api || api_original) return api;
     if (!hash_algorithm && BCryptOpenAlgorithmProvider(&hash_algorithm,BCRYPT_SHA1_ALGORITHM,NULL,0)) return api;
-    size_t bytes=sizeof(IDirect3D9Vtbl);
-    IDirect3D9Ex *ex=NULL;
-    if (SUCCEEDED(IDirect3D9_QueryInterface(api,&IID_IDirect3D9Ex,(void **)&ex))) {
-        if ((void *)ex==(void *)api) bytes=sizeof(api_table);
-        IDirect3D9Ex_Release(ex);
+    /* DXVK uses additional virtual methods internally. Keep its original tables intact
+       apart from the public D3D9 entries used by this material. */
+    IDirect3D9Vtbl *methods=(IDirect3D9Vtbl *)api->lpVtbl;
+    DWORD old, ignored;
+    if (VirtualProtect(methods,sizeof(*methods),PAGE_READWRITE,&old)) {
+        saved_api=*methods;
+        api_original=&saved_api;
+        methods->CreateDevice=create_device;
+        VirtualProtect(methods,sizeof(*methods),old,&ignored);
     }
-    api_original=api->lpVtbl;
-    memcpy(&api_table,api->lpVtbl,bytes);
-    IDirect3D9Vtbl *methods=(void *)&api_table;
-    methods->CreateDevice=create_device;
-    methods->Release=release_api;
-    active_api=api;
-    api->lpVtbl=methods;
     return api;
 }
