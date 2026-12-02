@@ -86,5 +86,5 @@ After rebuilding a patch archive, run
     python3 tools/Build-PatchCatalog.py
 
 Commit the updated archive and catalog together. The installer verifies each
-download against the catalog. Generated game executables and PhysX modules
+download against the catalog. Copy the Borderlands 2 archive from the published installer before regenerating its catalog entry. Both downloads use the same archive fingerprint. Generated game executables and PhysX modules
 stay in the user's local installation.
