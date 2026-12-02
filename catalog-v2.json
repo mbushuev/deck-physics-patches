@@ -40,6 +40,13 @@
         "size": 429
       }
     ],
+    "49520": [
+      {
+        "path": "patches/borderlands-2/borderlands-2-physics-performance.deckphysx.zip",
+        "sha256": "ef8b29b14ff0c4ba54c748bda69a965f94bdd7724b64f8f0da089b3b94345b82",
+        "size": 523
+      }
+    ],
     "50130": [
       {
         "path": "patches/mafia-ii-classic/gpu-clothing.deckphysx.zip",
