@@ -1,4 +1,12 @@
-# Batman performance on Steam Deck OLED
+# Batman: Arkham Asylum GOTY on Steam Deck OLED
+
+## Shared bridge in 0.5.0
+
+Refresh **Download patches** for Asylum and select **Batman Physics Performance**, the four cloth patches and **Six-CU graphics mask**. Clear **APEX Profiling Guard** and **Blocking GPU waits**. Click **Set Up Game**. This profile uses four workers, 64 registered texture states and synchronous cleanup by default. City uses separate settings.
+
+In the Scarecrow wall sequence, development builds with PhysX High averaged 54.64 FPS with a cold cache and 55.29 FPS with a warm cache. Enabling background cleanup in the warm comparison gave 54.45 FPS. The wall sequence can fall below 60 FPS. These campaign samples and the older built-in benchmark measure different scenes.
+
+## Earlier benchmark conditions
 
 The tests used Batman: Arkham Asylum GOTY on Steam Deck OLED with Valve Proton 11.0-2e, PhysX 2.8.1.58, and PhysX High. They ran the game's built-in benchmark and scored 80 seconds per run.
 

@@ -99,7 +99,11 @@ def launch_cpu_variant(program, environment, log, prefix, program_dir):
             try:
                 from paper_runtime import install
                 process = Path('/proc') / pid
-                install(process, log)
+                shared_digest = environment.get('DECK_PHYSICS_RRB_BACKEND_SHA256')
+                if shared_digest and (environment.get('DECK_PHYSICS_PROFILE') != 'arkham-asylum'
+                                      or environment.get('ZLUDA_RRB_TEXTURE_CACHE') != '64'):
+                    raise ValueError('The shared driver requires the Asylum texture cache profile.')
+                install(process, log, shared_digest)
                 if environment.get('DECK_PHYSICS_BATMAN_SHARED_RUBBLE') == '1':
                     from wall_rubble_budget import install as install_rubble
                     with (process / 'mem').open('rb', buffering=0) as memory:

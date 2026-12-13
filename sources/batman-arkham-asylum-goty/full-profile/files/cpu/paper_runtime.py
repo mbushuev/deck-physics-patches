@@ -29,7 +29,10 @@ def relative(opcode, origin, target, size=5):
     return (bytes((opcode,)) + pack('<I', (target - origin - 5) & 0xffffffff)).ljust(size, b'\x90')
 
 
-def checked_images(process, maps):
+def checked_images(process, maps, shared_digest=None):
+    expected = IMAGE_HASHES.copy()
+    if shared_digest is not None:
+        expected['libcuda.so.1'] = shared_digest
     images = {}
     for row in maps:
         fields = row.split(None, 5)
@@ -40,7 +43,7 @@ def checked_images(process, maps):
             continue
         base = int(fields[0].split('-')[0], 16)
         with (process / 'root' / str(path).lstrip('/')).open('rb') as image:
-            if file_digest(image, 'sha256').hexdigest() != IMAGE_HASHES[path.name]:
+            if file_digest(image, 'sha256').hexdigest() != expected[path.name]:
                 raise ValueError(f'Unsupported Batman patch input: {path.name}.')
         if path.name in images:
             raise ValueError(f'Ambiguous loaded module: {path.name}.')
@@ -104,7 +107,7 @@ def assemble_field(assets, code_page):
             *((address, vector_code[name]) for name, address in locations.items())]
 
 
-def paper_edits(memory, images, code_page, assets, use_avx2):
+def paper_edits(memory, images, code_page, assets, use_avx2, *, legacy_cache=True):
     edits = []
     core, apex, cuda = (images[name] for name in ('PhysXCore.dll', 'APEX_release.dll', 'libcuda.so.1'))
     if images['ShippingPC-BmGame.exe'] != 0x400000:
@@ -138,20 +141,23 @@ def paper_edits(memory, images, code_page, assets, use_avx2):
     if use_avx2:
         edits.extend((addr, bytes(len(code)), code) for addr, code in assemble_field(assets, code_page))
         edits.append((0x9f4230, bytes.fromhex('83ec3833c0'), relative(0xe9, 0x9f4230, 0x25d30b0)))
-    for rva, instruction in CACHE_COMPARISONS.items():
-        old = bytes.fromhex(instruction)
-        edits.append((cuda + rva, old, old[:-1] + b'\x40'))
+    # The shared driver selects its own capacity. Offsets below only belong
+    # to the original driver with its exact, pinned image digest.
+    if legacy_cache:
+        for rva, instruction in CACHE_COMPARISONS.items():
+            old = bytes.fromhex(instruction)
+            edits.append((cuda + rva, old, old[:-1] + b'\x40'))
     return edits
 
 
-def install(process, log):
+def install(process, log, shared_digest=None):
     assets = Path(__file__).with_name('objects')
     maps = (process / 'maps').read_text().splitlines()
-    images = checked_images(process, maps)
+    images = checked_images(process, maps, shared_digest)
     avx2 = 'avx2' in Path('/proc/cpuinfo').read_text().split()
     with (process / 'mem').open('r+b', buffering=0) as handle:
         memory = handle.fileno()
-        edits = paper_edits(memory, images, cpu_page(maps), assets, avx2)
+        edits = paper_edits(memory, images, cpu_page(maps), assets, avx2, legacy_cache=shared_digest is None)
         for address, old, _ in edits:
             match(memory, address, old)
         pid = int(process.name)
@@ -184,4 +190,4 @@ def install(process, log):
         finally:
             os.kill(pid, signal.SIGCONT)
     print('BATMAN_PAPER_READY mirror_cap=4096 physx_markers=1 apex_markers=1'
-          f' force_field_avx2={int(avx2)} texture_cache=64', file=log, flush=True)
+          f' force_field_avx2={int(avx2)} texture_cache=64 shared_driver={int(shared_digest is not None)}', file=log, flush=True)

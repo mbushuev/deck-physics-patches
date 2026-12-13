@@ -1,10 +1,11 @@
 # Deck Physics Patches
 
-Optional per-game performance patches for the [Deck Physics installer](https://github.com/mbushuev/deck-physics). The installer already includes the graphics mask and blocking GPU waits for each tested game.
+Optional per-game performance patches for the [Deck Physics installer](https://github.com/mbushuev/deck-physics). Use Deck Physics 0.5.0 or later for both Arkham profiles. Each game has its own settings.
 
 | Game | Patch set and test results |
 | --- | --- |
 | Batman: Arkham Asylum GOTY | [Performance, patch tests, and battery measurements](docs/batman-benchmarks.md) |
+| Batman: Arkham City GOTY | [Installation and debris corridor measurements](docs/arkham-city-benchmarks.md) |
 | Alice: Madness Returns | [Pepper Grinder smoke and lava checkpoint measurements](docs/alice-pepper-smoke.md) |
 | Mafia II Classic | [GPU clothing and benchmark results](docs/mafia-ii-benchmarks.md) |
 | Borderlands 2 | [Physics Performance and benchmark results](docs/borderlands-2-benchmarks.md) |
@@ -34,6 +35,9 @@ patches/
     cloth-triangle-reads.deckphysx.zip
     cloth-shape-reads.deckphysx.zip
     apex-profiling-guard.deckphysx.zip
+    batman-physics-performance.deckphysx.zip
+  batman-arkham-city-goty/
+    arkham-city-physics-performance.deckphysx.zip
 ```
 
 Each patch archive declares its Steam App ID, title, description and dependencies. The installer shows the patches for the selected game's profile.
@@ -44,7 +48,7 @@ Batman patch archive in the Batman folder shown above.
 
 ## Batman: Arkham Asylum GOTY
 
-**Batman Physics Performance** requires Deck Physics 0.3.1 or later.
+**Batman Physics Performance** uses the shared bridge with Deck Physics 0.5.0. Versions from 0.3.1 through 0.4.0 retain the original Asylum bridge.
 Download it through the patch browser and enable the required cloth patches
 and graphics mask. Setup downloads the matching ZLUDA Wine bridge and builds
 19 GPU modules from the installed game. See the [full profile source](sources/batman-arkham-asylum-goty/full-profile/)

@@ -1,6 +1,13 @@
 {
   "format": 1,
   "games": {
+    "200260": [
+      {
+        "path": "patches/batman-arkham-city-goty/arkham-city-physics-performance.deckphysx.zip",
+        "sha256": "66a84a4a661d0b3a65d909d6decb54e1bf4c08dd7921b3e02e69f4736590ab77",
+        "size": 436560
+      }
+    ],
     "35140": [
       {
         "path": "patches/batman-arkham-asylum-goty/apex-profiling-guard.deckphysx.zip",

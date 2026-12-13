@@ -8,6 +8,13 @@
         "size": 80963
       }
     ],
+    "200260": [
+      {
+        "path": "patches/batman-arkham-city-goty/arkham-city-physics-performance.deckphysx.zip",
+        "sha256": "66a84a4a661d0b3a65d909d6decb54e1bf4c08dd7921b3e02e69f4736590ab77",
+        "size": 436560
+      }
+    ],
     "35140": [
       {
         "path": "patches/batman-arkham-asylum-goty/apex-profiling-guard.deckphysx.zip",
@@ -16,8 +23,8 @@
       },
       {
         "path": "patches/batman-arkham-asylum-goty/batman-physics-performance.deckphysx.zip",
-        "sha256": "60684ce60f7aedbc5064b2a4f03dc0f45b23d13b7f6f59d4e75f9d8f5fec72fa",
-        "size": 442428
+        "sha256": "f4e406439b58a96706606efedd0dde9df089646e0c0bbfb506a2ed477fa76414",
+        "size": 442767
       },
       {
         "path": "patches/batman-arkham-asylum-goty/cloth-bounds.deckphysx.zip",

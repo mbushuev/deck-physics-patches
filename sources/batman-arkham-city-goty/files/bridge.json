@@ -1,0 +1,17 @@
+{
+  "i386-windows/nvcuda.dll": {
+    "original": "c3da2f9b2d3e8e0141e946ae254a5eead96574a17f2570da1534160670ff3ac1",
+    "result": "d2422ba646853913ff4d4eb66fa25ea374d91dadd08b7428d6854f5b35dd9ca3",
+    "delta": "bridge-i386-windows-nvcuda.dll.zst"
+  },
+  "x86_64-windows/nvcuda.dll": {
+    "original": "816546a07f16e25374ef2d65cd3af1e26bc2f3824b62308852d4a90505086ccf",
+    "result": "d77ba2b21f3ad5379fde6ae17e6cb738f3c9e1fcd2b51e47180248e1bd85f2ac",
+    "delta": "bridge-x86_64-windows-nvcuda.dll.zst"
+  },
+  "x86_64-unix/nvcuda.so": {
+    "original": "cae6710212ec0bc763771d8b1061a50bac25b589efe2556ccee24a1eb93847c4",
+    "result": "3f4a434c4d609d37f73155b70f83332021431c4d0b37c3cd3e76c93884315e46",
+    "delta": "bridge-x86_64-unix-nvcuda.so.zst"
+  }
+}

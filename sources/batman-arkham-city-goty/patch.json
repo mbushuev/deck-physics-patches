@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "app_id": "200260",
+  "id": "arkham-city-physics-performance",
+  "title": "Arkham City Physics Performance",
+  "description": "Enables the tested GPU PhysX, debris and render optimizations in one patch.",
+  "details": "For the supported Steam GOTY build. Uses four PhysX workers, parallel cloth and particle preparation, SIMD force and vertex-color work, and blocking GPU waits. Keeps automatic clocks, the full GPU and all effects. Setup uses the shared official NVIDIA PhysX package and the installed Deck Physics bridge. Only tested optimizations are enabled.",
+  "prepare": "prepare_arkham_city.py",
+  "preload": "hip-wait-startup.so",
+  "requires_nvidia_physx": true,
+  "conflicts": [
+    "gpu-mask",
+    "blocking-wait"
+  ],
+  "environment": {
+    "CITY_EMITTER_POSE": "parallel",
+    "CITY_FUSED": "on",
+    "CITY_PROMPT_MODE": "lazy",
+    "CITY_POST_COLOR": "on",
+    "CITY_PACKET_WALK": "0",
+    "ZLUDA_WINE_CITY_ASYNC_CLEAR": "0",
+    "ZLUDA_WINE_CITY_TEXTURE_CACHE": "0",
+    "DECK_PHYSICS_CITY_BOUNDS": "0",
+    "ZLUDA_ASYNC_TEXTURE_CLEANUP": "1",
+    "DECK_PHYSICS_PROFILE": "arkham-city",
+    "DECK_PHYSICS_BATMAN_WORKERS": "4"
+  },
+  "replacements": [
+    {
+      "root": "game",
+      "target": "APEX_Clothing_x86.dll",
+      "source": "generated/APEX_Clothing_x86.dll",
+      "original_sha256": "f728001d70e81dd01069e57b8b00b4e4c673da68904a91e6e28ecf0bb4e850a1"
+    },
+    {
+      "root": "game",
+      "target": "ApexFramework_x86.dll",
+      "source": "generated/ApexFramework_x86.dll",
+      "original_sha256": "68db81ce49114a2194d074ce95e6d770f0ccd38ae76255b9ee964bad8d3ff0ed"
+    },
+    {
+      "root": "game",
+      "target": "PhysXCore.dll",
+      "source": "generated/PhysXCore.dll",
+      "original_sha256": "fd1d9b38c8005de233146ad5f509065820a7603bcaaa0fe48b2ced44160b08ff"
+    }
+  ]
+}

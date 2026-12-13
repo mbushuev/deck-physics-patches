@@ -18,6 +18,9 @@
     "ZLUDA_WINE_LEGACY_PTX_INDEX": "generated/rrb/index.txt"
   },
   "environment": {
+    "DECK_PHYSICS_PROFILE": "arkham-asylum",
+    "ZLUDA_RRB_TEXTURE_CACHE": "64",
+    "ZLUDA_ASYNC_TEXTURE_CLEANUP": "0",
     "ZLUDA_WINE_RRB_PHASES": "1",
     "DECK_PHYSICS_BATMAN_WORKERS": "4",
     "DECK_PHYSICS_RRB_NATIVE": "1",
